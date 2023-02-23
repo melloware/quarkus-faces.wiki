@@ -26,16 +26,17 @@ While running your application in dev mode you might notice it feels slower in c
 ### <p:dataExporter/> exports multiple duplicate files
 sometimes you may notice that when you click on a button/link that uses a p:dataExporter, multiple duplicate files will be exported. This issue does not always happen, it only happens when you make a change to your code that causes Quarkus' live reload feature to trigger. For example if during development your application reloads 5 times (through the Quarkus live reload feature), then whenever you click a button/link with a p:dataExporter, you will get 5 duplicate files, if your application was reloaded 10 times, then you will get 10 duplicate files and so on. It's unclear at this point whether this is a Primefaces bug or Myfaces bug, but since Quarkus' live reload feature only exists in dev mode, this issue doesn't happen in production.
 
-### JS code executed from the bean the using ```PrimeFaces.current().executeScript()```
-runs multiple times - Just like the issue with the ```<p:dataExporter>```, this only happens in dev mode and the amount of times the JS code runs is equal to the amount of times your application was reloaded by quarkus live reload.
+### PrimeFaces.current().executeScript()
+JS code executed from the bean the using `PrimeFaces.current().executeScript()` runs multiple times - Just like the issue with the ```<p:dataExporter>```, this only happens in dev mode and the amount of times the JS code runs is equal to the amount of times your application was reloaded by quarkus live reload.
 
-### Occasional "ViewExpiredException: View "page.xhtml" could not be restored"
-when you make a change to your code that causes Quarkus' live reload feature to reload your application, pages that you have opened on browser will have expired, which is normal and that is what this message means. However, under some rare scenarios (unclear which ones at this point), sometimes right after your application is done being reloaded after you refresh the page you have opened in the browser, you may get this same exception again a few moments later. This doesn't happen very often and the reason behind it is unclear (also does not happen in production)
+### Occasional `ViewExpiredException`
+Occasional "ViewExpiredException: View "page.xhtml" could not be restored" when you make a change to your code that causes Quarkus' live reload feature to reload your application, pages that you have opened on browser will have expired, which is normal and that is what this message means. However, under some rare scenarios (unclear which ones at this point), sometimes right after your application is done being reloaded after you refresh the page you have opened in the browser, you may get this same exception again a few moments later. This doesn't happen very often and the reason behind it is unclear (also does not happen in production)
 
-### Occasional java.util.concurrent.RejectedExecutionException"
+### Occasional `java.util.concurrent.RejectedExecutionException`
 This issue also seems to be rare. But usually happens after a reload is made and you refresh an expired page you have open in the browser. It's unclear what causes it, but refreshing the page again fixes the issue. Since Quarkus' live reload feature only exists in dev mode, this issue doesn't happen in production.
 
-### Occasional NullPointerException: Cannot invoke "javax.enterprise.inject.spi.BeanManager.getBeans(java.lang.reflect.Type, java.lang.annotation.Annotation[])" because "bm" is null at org.apache.myfaces.cdi.util.CDIUtils.get(CDIUtils.java:49)
+### Occasional `NullPointerException`
+NullPointerException: Cannot invoke "javax.enterprise.inject.spi.BeanManager.getBeans(java.lang.reflect.Type, java.lang.annotation.Annotation[])" because "bm" is null at org.apache.myfaces.cdi.util.CDIUtils.get(CDIUtils.java:49)
 Same as the error above, happens under rare cases after a reload is made and you refresh an expired page you have open in the browser. Refreshing the page again fixes the issue. Since Quarkus' live reload feature only exists in dev mode, this issue doesn't happen in production.
 
 
