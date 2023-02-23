@@ -5,7 +5,7 @@ When creating a GraalVM Native image you may need to change some of your code to
 
 1. **DataExporter PDF** exporting not supported.  OpenLibre PDF or iText both have issues with GraalVM mode so they are excluded.  See https://github.com/graalvm/mandrel/issues/411
 1. **FeedReader** not supported.  Rome library uses JDOM and I am too lazy to look into what needs to be done for a component that is lightly used.
-1. EL expressions which use reflection may run into issues with things like List `size()` or Enum `name()` as they are not bean compliant method names.  You might need to change your EL expression or add helper code to achieve what you want. 
+1. **EL expressions** which use reflection may run into issues with things like List `size()` or Enum `name()` as they are not bean compliant method names.  You might need to change your EL expression or add helper code to achieve what you want. 
 
 ### **Uber Jar**
 When compiling the final artifact of your application, make sure in your application.properties file **NOT** to include the following line:
