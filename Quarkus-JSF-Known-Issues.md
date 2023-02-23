@@ -15,7 +15,9 @@ The Myfaces Quarkus extension does not support uber-jar packaging at the moment,
 
 ***
 
-# Dev mode (issues that can happen when running your app in dev mode)
+# Dev mode `mvn quarkus:dev`
+
+Running `mvn quarkus:dev` can have the following issues especially after triggering a hot reload.
 
 ### Slowness
 While running your application in dev mode you might notice it feels slower in certain cases. Things like changing pages in datatables, opening dialogs, and other cases. This is normal, HTTP requests in dev mode are usually slower, but its nothing to worry about, when running in production this does not happen.
