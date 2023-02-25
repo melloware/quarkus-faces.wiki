@@ -8,11 +8,22 @@ When creating a GraalVM Native image you may need to change some of your code to
 1. **EL expressions** which use reflection may run into issues with things like List `size()` or Enum `name()` as they are not bean compliant method names.  You might need to change your EL expression or add helper code to achieve what you want. 
 
 ### **Uber Jar**
-When compiling the final artifact of your application, make sure in your application.properties file **NOT** to include the following line:
-```
+When compiling the final artifact of your application, make sure in your `application.properties` file **NOT** to include the following line:
+```properties
 quarkus.package.type=uber-jar
 ```
 The Myfaces Quarkus extension does not support uber-jar packaging at the moment, you can track the issue here: https://issues.apache.org/jira/browse/MYFACES-4427
+
+### HV000250: Uninitialized locale
+
+If you see the error _HV000250: Uninitialized locale: en_US. Please register your locale as a locale to initialize when initializing your ValidatorFactory._ then you need to add these lines to your `application.properties` to register the Hibernate Validator languages.
+
+```properties
+# default bean validation locale
+quarkus.default-locale=en
+# The list of all the supported MyFaces locales
+quarkus.locales=ar,ca,cs,de,en,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_HK,zh_TW
+```
 
 ***
 
@@ -42,8 +53,4 @@ Same as the error above, happens under rare cases after a reload is made and you
 
 
 ***
-
-
-## Omnifaces
-If you're using the quarkus omnifaces extension, you can track known issues here: https://github.com/adminfaces/quarkus-omnifaces/issues
 
