@@ -1,0 +1,1 @@
+Placeholder for how to do OIDC Integration with Quarkus and JSF.  cc @zeppelinux 
