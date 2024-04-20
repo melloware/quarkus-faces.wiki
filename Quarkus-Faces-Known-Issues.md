@@ -24,6 +24,33 @@ quarkus.default-locale=en
 quarkus.locales=ar,ca,cs,de,en,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_HK,zh_TW
 ```
 
+### Docker Native
+
+Because PDF exporter and Barcode components use Java AWT you must make sure to include AWT and the `.so` libraries in your `Dockerfile`.  
+You must also have fonts installs for PDF and AWT to work so this script below properly configures for native mode.
+
+```yml
+FROM registry.access.redhat.com/ubi8/ubi-minimal:8.9
+
+######################### Set up environment for POI ##########################
+RUN microdnf update && microdnf install freetype fontconfig && microdnf clean all
+######################### Set up environment for POI ##########################
+
+WORKDIR /work/
+RUN chown 1001 /work \
+    && chmod "g+rwX" /work \
+    && chown 1001:root /work
+# Shared objects to be dynamically loaded at runtime as needed,
+COPY --chown=1001:root target/*.properties target/*.so /work/
+COPY --chown=1001:root target/*-runner /work/application
+# Permissions fix for Windows
+RUN chmod "ugo+x" /work/application
+EXPOSE 8080
+USER 1001
+
+CMD ["./application", "-Dquarkus.http.host=0.0.0.0"]
+```
+
 ***
 
 # Dev mode `mvn quarkus:dev`
