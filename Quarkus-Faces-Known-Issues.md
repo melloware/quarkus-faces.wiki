@@ -1,33 +1,18 @@
 # Production
 
+### **Unsupported EE Features**
+Due to Quarkus not being a complete EE server and not being engineered as one, it lacks support for certain functionalities that you might currently rely on in your Faces / CDI configuration.
+* You need to put your views under `src/main/resources/META-INF/resources` as Quarkus doesn't create a WAR and `src/main/webapp` is ignored!
+* Session replication / passivation / clustering is not supported by Quarkus
+* CDI Extensions are not supported by Quarkus reference: https://quarkus.io/guides/cdi-reference#build_time_apis
+
 ### **Native Image**
 When creating a GraalVM Native image you may need to change some of your code to be native friendly and some features may not be available to use in Native mode.
 
 1. **FeedReader** not supported.  Rome library uses JDOM and I am too lazy to look into what needs to be done for a component that is lightly used.
 1. **EL expressions** which use reflection may run into issues with things like List `size()` or Enum `name()` as they are not bean compliant method names.  You might need to change your EL expression or add helper code to achieve what you want. 
-
-### **Uber Jar**
-When compiling the final artifact of your application, make sure in your `application.properties` file **NOT** to include the following line:
-```properties
-quarkus.package.type=uber-jar
-```
-The Myfaces Quarkus extension does not support uber-jar packaging at the moment, you can track the issue here: https://issues.apache.org/jira/browse/MYFACES-4427
-
-### HV000250: Uninitialized locale
-
-If you see the error _HV000250: Uninitialized locale: en_US. Please register your locale as a locale to initialize when initializing your ValidatorFactory._ then you need to add these lines to your `application.properties` to register the Hibernate Validator languages.
-
-```properties
-# default bean validation locale
-quarkus.default-locale=en
-# The list of all the supported MyFaces locales
-quarkus.locales=ar,ca,cs,de,en,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_HK,zh_TW
-```
-
-### Docker Native
-
-Because PDF exporter and Barcode components use Java AWT you must make sure to include AWT and the `.so` libraries in your `Dockerfile`.  
-You must also have fonts installs for PDF and AWT to work so this script below properly configures for native mode.
+1. **PDF Exporter / Barcode** components use Java AWT you must make sure to include AWT and the `.so` libraries in your `Dockerfile`.  
+You must also have fonts installs for PDF and AWT to work so this `Dockerfile` config below properly configures for native mode.
 
 ```yml
 FROM registry.access.redhat.com/ubi8/ubi-minimal:8.9
@@ -50,6 +35,26 @@ USER 1001
 
 CMD ["./application", "-Dquarkus.http.host=0.0.0.0"]
 ```
+
+### **Uber Jar**
+When compiling the final artifact of your application, make sure in your `application.properties` file **NOT** to include the following line:
+```properties
+quarkus.package.type=uber-jar
+```
+The Myfaces Quarkus extension does not support uber-jar packaging at the moment, you can track the issue here: https://issues.apache.org/jira/browse/MYFACES-4427
+
+### HV000250: Uninitialized locale
+
+If you see the error _HV000250: Uninitialized locale: en_US. Please register your locale as a locale to initialize when initializing your ValidatorFactory._ then you need to add these lines to your `application.properties` to register the Hibernate Validator languages.
+
+```properties
+# default bean validation locale
+quarkus.default-locale=en
+# The list of all the supported MyFaces locales
+quarkus.locales=ar,ca,cs,de,en,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_HK,zh_TW
+```
+
+
 
 ***
 
