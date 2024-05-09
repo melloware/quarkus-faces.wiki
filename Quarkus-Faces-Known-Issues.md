@@ -65,10 +65,6 @@ Running `mvn quarkus:dev` can have the following issues especially after trigger
 ### Slowness
 While running your application in dev mode you might notice it feels slower in certain cases. Things like changing pages in datatables, opening dialogs, and other cases. This is normal, HTTP requests in dev mode are usually slower, but its nothing to worry about, when running in production this does not happen.
 
-
-### <p:dataExporter/> exports multiple duplicate files
-sometimes you may notice that when you click on a button/link that uses a `p:dataExporter`, multiple duplicate files will be exported. This issue does not always happen, it only happens when you make a change to your code that causes Quarkus' live reload feature to trigger. For example if during development your application reloads 5 times (through the Quarkus live reload feature), then whenever you click a button/link with a `p:dataExporter`, you will get 5 duplicate files, if your application was reloaded 10 times, then you will get 10 duplicate files and so on. It's unclear at this point whether this is a Primefaces bug or Myfaces bug, but since Quarkus' live reload feature only exists in dev mode, this issue doesn't happen in Production.
-
 ### PrimeFaces.current().executeScript()
 JS code executed from the bean the using `PrimeFaces.current().executeScript()` runs multiple times - Just like the issue with the `<p:dataExporter>`, this only happens in dev mode and the amount of times the JS code runs is equal to the amount of times your application was reloaded by Quarkus live reload.
 
