@@ -62,6 +62,10 @@ quarkus.locales=ar,ca,cs,de,en,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_H
 
 Running `mvn quarkus:dev` can have the following issues especially after triggering a hot reload.
 
+### Recommendations
+
+For better live reload performance please add `quarkus.live-reload.instrumentation=true` to your `application.properties`.
+
 ### Slowness
 While running your application in dev mode you might notice it feels slower in certain cases. Things like changing pages in datatables, opening dialogs, and other cases. This is normal, HTTP requests in dev mode are usually slower, but its nothing to worry about, when running in production this does not happen.
 
