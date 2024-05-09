@@ -9,7 +9,7 @@ Due to Quarkus not being a complete EE server and not being engineered as one, i
 ### **Native Image**
 When creating a GraalVM Native image you may need to change some of your code to be native friendly and some features may not be available to use in Native mode.
 
-1. **FeedReader** not supported.  Rome library uses JDOM and I am too lazy to look into what needs to be done for a component that is lightly used.
+1. **FeedReader** not supported.  Rome library uses JDOM and I am too lazy to look into what needs to be done. In PrimeFaces 15.0.0 its switching to an new RSS library that has Zero Dependencies so it will be able to be native in 15.0.0
 1. **EL expressions** which use reflection may run into issues with things like List `size()` or Enum `name()` as they are not bean compliant method names.  You might need to change your EL expression or add helper code to achieve what you want. 
 1. **PDF Exporter / Barcode** components use Java AWT you must make sure to include AWT and the `.so` libraries in your `Dockerfile`.  
 You must also have fonts installs for PDF and AWT to work so this `Dockerfile` config below properly configures for native mode.
