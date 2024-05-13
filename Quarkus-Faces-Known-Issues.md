@@ -3,8 +3,10 @@
 ### **Unsupported EE Features**
 Due to Quarkus not being a complete EE server and not being engineered as one, it lacks support for certain functionalities that you might currently rely on in your Faces / CDI configuration.
 * You need to put your views under `src/main/resources/META-INF/resources` as Quarkus doesn't create a WAR and `src/main/webapp` is ignored!
-* Session replication / passivation / clustering is not supported by Quarkus
-* CDI Extensions are not supported by Quarkus reference: https://quarkus.io/guides/cdi-reference#build_time_apis
+* Quarkus does not support session replication / passivation / clustering
+* Quarkus does not implement `@ConversationScoped`
+* Quarkus does not support injection in normal objects, therefore injection in Faces artifacts like NavigationHandler etc. is not supported
+* Quarkus does not support CDI Extensions see: https://quarkus.io/guides/cdi-reference#build_time_apis
 
 ### **Native Image**
 When creating a GraalVM Native image you may need to change some of your code to be native friendly and some features may not be available to use in Native mode.
