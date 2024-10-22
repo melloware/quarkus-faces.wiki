@@ -17,7 +17,7 @@ When creating a GraalVM Native image you may need to change some of your code to
 You must also have fonts installs for PDF and AWT to work so this `Dockerfile` config below properly configures for native mode.
 
 ```yml
-FROM registry.access.redhat.com/ubi8/ubi-minimal:8.9
+FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10
 
 ######################### Set up environment for POI ##########################
 RUN microdnf update && microdnf install freetype fontconfig && microdnf clean all
