@@ -38,13 +38,6 @@ USER 1001
 CMD ["./application", "-Dquarkus.http.host=0.0.0.0"]
 ```
 
-### **Uber Jar**
-When compiling the final artifact of your application, make sure in your `application.properties` file **NOT** to include the following line:
-```properties
-quarkus.package.type=uber-jar
-```
-The Myfaces Quarkus extension does not support uber-jar packaging at the moment, you can track the issue here: https://issues.apache.org/jira/browse/MYFACES-4427
-
 ### HV000250: Uninitialized locale
 
 If you see the error _HV000250: Uninitialized locale: en_US. Please register your locale as a locale to initialize when initializing your ValidatorFactory._ then you need to add these lines to your `application.properties` to register the Hibernate Validator languages.
@@ -52,11 +45,9 @@ If you see the error _HV000250: Uninitialized locale: en_US. Please register you
 ```properties
 # default bean validation locale
 quarkus.default-locale=en
-# The list of all the supported MyFaces locales
-quarkus.locales=ar,ca,cs,de,en,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_HK,zh_TW
+# Load all locales in native mode
+quarkus.locales=all
 ```
-
-
 
 ***
 
