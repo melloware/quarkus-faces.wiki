@@ -46,7 +46,7 @@ If you see the error _HV000250: Uninitialized locale: en_US. Please register you
 # default bean validation locale
 quarkus.default-locale=en
 # Load all locales in native mode
-quarkus.locales=all
+quarkus.locales=ar,ca,cs,de,en,en_US,es,fr,it,ja,mt,nl,pl,pt,pt_BR,ru,sk,uk,zh_CN,zh_HK,zh_TW
 ```
 
 ***
