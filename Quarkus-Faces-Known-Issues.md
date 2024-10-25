@@ -14,8 +14,7 @@ When creating a GraalVM Native image you may need to change some of your code to
 1. **EL expressions** which use reflection may run into issues with things like List `size()` or Enum `name()` as they are not bean compliant method names.  You might need to change your EL expression or add helper code to achieve what you want. 
 1. **WebSocket** `f:websocket` not supported but `o:socket` is supported.  Faces WebSocket has an open issue https://issues.apache.org/jira/projects/MYFACES/issues/MYFACES-4685 but OmniFaces `o:socket` works well!
 1. **FeedReader** not supported.  Rome library uses JDOM and I am too lazy to look into what needs to be done. In PrimeFaces 15.0.0 its switching to an new RSS library that has Zero Dependencies so it will be able to be native in 15.0.0
-1. **PDF Exporter / Barcode** components use Java AWT you must make sure to include AWT and the `.so` libraries in your `Dockerfile`.  
-You must also have fonts installs for PDF and AWT to work so this `Dockerfile` config below properly configures for native mode.
+1. **PDF Exporter / Barcode** components that rely on Java AWT, ensure AWT and the necessary `.so` libraries are included in your `Dockerfile`. Additionally, fonts must be installed for PDF functionality. The `Dockerfile` configuration below demonstrates how to set this up correctly for native mode.
 
 ```yml
 FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10
