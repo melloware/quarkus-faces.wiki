@@ -16,11 +16,11 @@ When creating a GraalVM Native image you may need to change some of your code to
 1. **PDF Exporter / Barcode** components that rely on Java AWT, ensure AWT and the necessary `.so` libraries are included in your `Dockerfile`. Additionally, fonts must be installed for PDF functionality. The `Dockerfile` configuration below demonstrates how to set this up correctly for native mode.
 
 ```yml
-FROM registry.access.redhat.com/ubi8/ubi-minimal:8.10
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.5
 
-######################### Set up environment for POI ##########################
-RUN microdnf update && microdnf install freetype fontconfig && microdnf clean all
-######################### Set up environment for POI ##########################
+######################### Set up environment for POI ##################################
+RUN microdnf update -y && microdnf install -y freetype fontconfig && microdnf clean all
+######################### Set up environment for POI ##################################
 
 WORKDIR /work/
 RUN chown 1001 /work \
