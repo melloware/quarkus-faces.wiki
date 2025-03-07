@@ -59,7 +59,7 @@ Running `mvn quarkus:dev` can have the following issues especially after trigger
 For better live reload performance please add `quarkus.live-reload.instrumentation=true` to your `application.properties`.
 
 ### Slowness
-While running your application in dev mode you might notice it feels slower in certain cases. Things like changing pages in datatables, opening dialogs, and other cases. This is normal, HTTP requests in dev mode are usually slower, but its nothing to worry about, when running in production this does not happen.
+While running your application in Quarkus dev mode, you might notice that certain actions—such as navigating through datatables, opening dialogs, or similar interactions—feel slower. This is expected because Quarkus delays triggering hot reload until the next HTTP request. As a result, the first request after a code change may take longer. However, this only affects development mode, and in production, this delay does not occur..
 
 ### PrimeFaces.current().executeScript()
 JS code executed from the bean the using `PrimeFaces.current().executeScript()` runs multiple times - Just like the issue with the `<p:dataExporter>`, this only happens in dev mode and the amount of times the JS code runs is equal to the amount of times your application was reloaded by Quarkus live reload.
